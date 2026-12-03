@@ -1,12 +1,7 @@
-## Custom Install Process
-
-Follow instructions in the [plugin's manual](https://github.com/Kupofty/AisLive_pi/blob/main/manual/modules/ROOT/pages/index.adoc).
-
-
-## Generic Install Process
+## INSTALL: Building Plugins generic README.
 
 Install build dependencies as described in the
-[opencpn's manual](https://opencpn-manuals.github.io/main/AlternativeWorkflow/Local-Build.html)
+[manual](https://opencpn-manuals.github.io/main/AlternativeWorkflow/Local-Build.html)
 
 After cloning, enter this directory, setup the library submodule and
 enter a fresh working directory:
@@ -64,7 +59,7 @@ neither required nor convenient and can be excluded. However, doing it
 represents a tested baseline.
 
 Actual builds can (i. e., should) be performed without administrative
-privileges by running 
+privileges by running
 
     > ..\ci\appveyor.bat
 
@@ -79,18 +74,7 @@ By default, these builds are enabled
 
 #### Building for MacOS
 
-For a local build, install the dependencies with Homebrew and use the standard cmake workflow:
-
-    $ brew install cmake wxwidgets openssl
-    $ mkdir build && cd build
-    $ cmake ..
-    $ make tarball
-
-The build finds Homebrew's wxWidgets automatically (including the `wx-config-3.2` name used by the versioned `wxwidgets@3.2` formula on both Intel and Apple Silicon prefixes). If no usable wx-config is found, the build falls back to compiling wxWidgets from source into _cache/_, which takes much longer.
-
-`make tarball` produces an installable tarball; load it into OpenCPN via Options → Plugins → Import plugin.
-
-The CI macos build uses a quite aggressive caching scheme. In case of problems
+The macos build uses a quite aggressive caching scheme. In case of problems
 it might be necessary to invalidate the cache so new dependencies are
 downloaded and built from source. This is done in the file
 _build-deps/macos-cache-stamp_, see comments in that file.

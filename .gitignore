@@ -1,12 +1,13 @@
 .idea
-build/
+build
+build-*
 !build-conf.rc
 !build-deps
+ide_setup.cmake
 .DS_Store
-*thumbs.db
+*humbs.db
 cache
 cmake-build-*
-local_config.cmake
 plugins
 *.bak
 buildwin/*.7z
