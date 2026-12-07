@@ -1,12 +1,37 @@
 # AisLive_pi
-AisLive_pi is an OpenCPN plugin that connects to the OpenWaters.io AIS stream and fetches live AIS targets over the internet for display in OpenCPN.
+
+AisLive_pi is an OpenCPN plugin that connects to the [OpenWaters.io](https://openwaters.io/) AIS stream to retrieve and display live vessel traffic over the internet.
+
+
+### Features
+
+- **Live AIS data:** Receives vessel information from OpenWaters.io.
+- **Geographical monitoring:** Tracks vessels within a selected area.
+- **Follow Boat:** Automatically updates the monitoring area based on vessel position.
+- **MMSI tracking:** Monitors specific vessels using their MMSI.
+- **Background operation:** Receives AIS data without keeping the plugin window open.
+
+
+### Limitations
+
+- Requires internet connectivity.
+- Depends on online AIS coverage and data availability.
+- Does not replace a physical AIS receiver.
+- Internet-based AIS data may be delayed or incomplete.
 
 
 ## Documentation
-Available in the online [User Manual](https://kupofty.github.io/AisLive_pi/aislive_plugin/index.html).
+
+Full documentation is available in the [User Manual](https://kupofty.github.io/AisLive_pi/aislive_plugin/index.html).
 
 
 ## Installation
-Install directly through plugin catalogue (**OpenCPN → Options → Plugins**), or download packages from [Cloudsmith](https://cloudsmith.io/~kupoftyopencpn/repos/).
 
-To build from source, see [`INSTALL.md`](INSTALL.md).
+- **From the plugin catalogue (recommended)**  
+Open OpenCPN and go to **Options → Plugins**, then install *AisLive* from the list.
+
+- **From packages**  
+Download prebuilt packages from [Cloudsmith](https://cloudsmith.io/~kupoftyopencpn/repos/).
+
+- **From source**  
+See [INSTALL.md](INSTALL.md) or the [User Manual](https://kupofty.github.io/AisLive_pi/aislive_plugin/index.html) for build instructions.
