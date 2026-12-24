@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-16 23:13+0200\n"
+"POT-Creation-Date: 2026-12-23 16:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,79 +14,119 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/main-ui/main_ui_base.cpp:28
+#: src/main-ui/main_ui_base.cpp:33
 msgid "Start"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:31
+#: src/main-ui/main_ui_base.cpp:36
 msgid "Stop"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:46
+#: src/main-ui/main_ui_base.cpp:51
 msgid "AIS stream:"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:50
+#: src/main-ui/main_ui_base.cpp:55
 msgid "Not running"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:75
+#: src/main-ui/main_ui_base.cpp:80
 msgid "Follow boat"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:100
+#: src/main-ui/main_ui_base.cpp:105
 msgid "Search position: "
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:104
+#: src/main-ui/main_ui_base.cpp:109
 msgid "Lat:"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:108
+#: src/main-ui/main_ui_base.cpp:113
 msgid "0° N"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:112
+#: src/main-ui/main_ui_base.cpp:117
 msgid "/"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:116
+#: src/main-ui/main_ui_base.cpp:121
 msgid "Lon:"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:120
+#: src/main-ui/main_ui_base.cpp:125
 msgid "0° E"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:136
+#: src/main-ui/main_ui_base.cpp:141
 msgid "Search box size:"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:140
+#: src/main-ui/main_ui_base.cpp:145
 msgid "1° x 1°"
 msgstr ""
 
-#: src/main-ui/main_ui_base.h:67
+#: src/main-ui/main_ui_base.cpp:165
+msgid "AIS Stream"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:190
+msgid "Add to list"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:196
+msgid "Activate"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:209
+msgid "MMSI list"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:222
+msgid "Delete"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:228
+msgid "Clear all"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:244
+msgid "Followed vessels"
+msgstr ""
+
+#: src/main-ui/main_ui_base.h:88
 msgid "AisLive Plugin"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:318
+#: src/main-ui/main_ui_derived.cpp:53
+msgid "MMSI"
+msgstr ""
+
+#: src/main-ui/main_ui_derived.cpp:56
+msgid "Name"
+msgstr ""
+
+#: src/main-ui/main_ui_derived.cpp:74
+msgid "Vessel name..."
+msgstr ""
+
+#: src/main-ui/main_ui_derived.cpp:474
 msgid "Stopped"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:322
+#: src/main-ui/main_ui_derived.cpp:478
 msgid "Connecting..."
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:326
+#: src/main-ui/main_ui_derived.cpp:482
 msgid "Running"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:332
+#: src/main-ui/main_ui_derived.cpp:488
 msgid "Unknown error"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:333
+#: src/main-ui/main_ui_derived.cpp:489
 msgid "Error"
 msgstr ""
 
@@ -98,11 +138,11 @@ msgstr ""
 msgid "Update search position"
 msgstr ""
 
-#: src/menu-entry/menuDialog_ui_base.cpp:25
+#: src/menu-entry/menuDialog_ui_base.cpp:28
 msgid "On boat"
 msgstr ""
 
-#: src/menu-entry/menuDialog_ui_base.cpp:28
+#: src/menu-entry/menuDialog_ui_base.cpp:34
 msgid "On cursor"
 msgstr ""
 
@@ -114,7 +154,7 @@ msgstr ""
 msgid "AisLive..."
 msgstr ""
 
-#: src/plugin/plugin.cpp:246
+#: src/plugin/plugin.cpp:307
 msgid "AisLive Preferences"
 msgstr ""
 
@@ -135,7 +175,7 @@ msgid "My token:"
 msgstr ""
 
 #: src/settings/settings_ui_base.cpp:81
-msgid "AIS Stream"
+msgid "Token"
 msgstr ""
 
 #: src/settings/settings_ui_base.cpp:92

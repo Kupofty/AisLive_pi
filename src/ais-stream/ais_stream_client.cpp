@@ -32,41 +32,47 @@ constexpr double kTokenMaxBoxSizeDegrees    = 20.0;
 void ProcessAisEvent(const Json::Value& ev, const std::function<void(const wxString&)>& sendSentence)
 {
     if (!ev.isMember("type") || ev["type"].asString() != "event")
-    {
-        return; // welcome/control message, not an AIS report
-    }
+      return; // welcome/control message, not an AIS report
 
     if (!ev.isMember("nmea") || !ev["nmea"].isArray())
-    {
-        return;
-    }
+      return;
 
     for (const auto& sentence : ev["nmea"])
     {
-        if (!sentence.isString())
-        {
-            continue;
-        }
+      if (!sentence.isString())
+        continue;
 
-        wxString nmea = wxString::FromUTF8(sentence.asString().c_str());
+      std::string raw = sentence.asString();
 
-        // Only forward actual AIS VDM sentences.
-        if (!nmea.StartsWith("!AIVDM"))
-        {
-            continue;
-        }
+      // Remove optional NMEA tag block / receiver metadata.
+      // Example: \s:2573010,c:1787234980*03\!BSVDM,...
+      size_t pos = raw.find('!');
 
-        if (!nmea.EndsWith("\r\n"))
-        {
-            nmea += "\r\n";
-        }
+      if (pos == std::string::npos)
+        continue;
 
-        //Publish sentence to OpenCPN
-        sendSentence(nmea);
+      raw = raw.substr(pos);
+
+      // Accept both standard AIS VDM formatters.
+      if (raw.rfind("!AIVDM,", 0) != 0 &&
+          raw.rfind("!BSVDM,", 0) != 0)
+      {
+        continue;
+      }
+
+      // Convert to wxString.
+      wxString nmea = wxString::FromUTF8(raw.c_str());
+
+      // Ensure NMEA line termination.
+      if (!nmea.EndsWith("\r\n"))
+        nmea += "\r\n";
+
+      // Publish sentence to OpenCPN.
+      sendSentence(nmea);
     }
 }
 
-} //end of namespace
+} // end of namespace
 
 
 

@@ -50,10 +50,10 @@ DialogMainGui::DialogMainGui(wxWindow* parent, wxWindowID id, const wxString& ti
 
     // Configure columns &  Populate the MMSI list
     m_dataViewListCtrl_followedVessels->AppendTextColumn(
-        "MMSI", wxDATAVIEW_CELL_EDITABLE, 90, wxALIGN_LEFT
+        _("MMSI"), wxDATAVIEW_CELL_EDITABLE, 90, wxALIGN_LEFT
         );
     m_dataViewListCtrl_followedVessels->AppendTextColumn(
-        "Name", wxDATAVIEW_CELL_EDITABLE, 130, wxALIGN_LEFT
+        _("Name"), wxDATAVIEW_CELL_EDITABLE, 130, wxALIGN_LEFT
         );
 
     for (size_t i = 0; i < g_mmsiList.size(); ++i)
@@ -71,7 +71,7 @@ DialogMainGui::DialogMainGui(wxWindow* parent, wxWindowID id, const wxString& ti
         m_dataViewListCtrl_followedVessels->AppendItem(row);
     }
 
-    m_textCtrl_mmsiComment->SetHint("Vessel name...");
+    m_textCtrl_mmsiComment->SetHint(_("Vessel name..."));
 
     // AisStreamClient may invoke this from its own background thread (e.g.
     // an unexpected disconnect), so marshal back to the GUI thread. Using
