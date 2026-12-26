@@ -90,6 +90,19 @@ DialogMainGui::DialogMainGui(wxWindow* parent, wxWindowID id, const wxString& ti
                             });
         });
 
+    // Same marshaling for the role reported by the server on connect.
+    m_aisStream.SetRoleCallback(
+        [this](AisStreamClient::Role role, const wxString& name)
+        {
+            const wxString nameCopy = name.Clone();
+            this->CallAfter([this, role, nameCopy]()
+                            {
+                                OnAisRoleReceived(role, nameCopy);
+                            });
+        });
+
+    m_staticText_role->SetLabel("-"); // unknown until connected
+
     Layout();
 }
 
@@ -470,10 +483,12 @@ void DialogMainGui::OnAisStreamStateChanged(AisStreamClient::State state, const 
     {
     case AisStreamClient::State::Stopped:
         m_staticText_streamState->SetLabel(_("Stopped"));
+        m_staticText_role->SetLabel("-");
         break;
 
     case AisStreamClient::State::Connecting:
         m_staticText_streamState->SetLabel(_("Connecting..."));
+        m_staticText_role->SetLabel("-");
         break;
 
     case AisStreamClient::State::Running:
@@ -487,6 +502,35 @@ void DialogMainGui::OnAisStreamStateChanged(AisStreamClient::State state, const 
                 : wxString(_("Error")) + " (" + detail + ")");
         break;
     }
+
+    Layout();
+}
+
+void DialogMainGui::OnAisRoleReceived(AisStreamClient::Role role, const wxString& name)
+{
+    wxString label;
+
+    switch (role)
+    {
+    case AisStreamClient::Role::Anonymous:
+        label = _("Anonymous");
+        break;
+
+    case AisStreamClient::Role::Personal:
+        label = _("Personal");
+        break;
+
+    case AisStreamClient::Role::Feeder:
+        label = _("Contributor");
+        break;
+
+    case AisStreamClient::Role::Other:
+        label = name.empty() ? wxString(_("Unknown")) : name;
+        break;
+    }
+
+    m_staticText_role->SetLabel(label);
+    Layout();
 }
 
 void DialogMainGui::refreshTokenState()

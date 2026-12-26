@@ -182,6 +182,12 @@ bool AisStreamClient::HandleMessage(const std::string& payload)
             return true;
         }
 
+        if (ev.isMember("type") && ev["type"].asString() == "welcome")
+        {
+            HandleWelcome(ev);
+            return false;
+        }
+
         if (m_onSentence)
         {
             ProcessAisEvent(ev, m_onSentence);
@@ -189,6 +195,32 @@ bool AisStreamClient::HandleMessage(const std::string& payload)
     }
 
     return false;
+}
+
+void AisStreamClient::HandleWelcome(const Json::Value& ev)
+{
+    const std::string role = ev["role"].isString() ? ev["role"].asString() : std::string();
+    const bool feeder = ev["feeder"].isBool() && ev["feeder"].asBool();
+
+    // A feeder normally keeps role "personal" and sets the feeder flag, so check the flag first.
+    Role result = Role::Other;
+    if (feeder || role == "feeder")
+        result = Role::Feeder;
+    else if (role == "personal")
+        result = Role::Personal;
+    else if (role == "anonymous")
+        result = Role::Anonymous;
+
+    RoleCallback cb;
+    {
+        std::lock_guard<std::mutex> lock(m_stateCallbackMutex);
+        cb = m_onRoleReceived;
+    }
+
+    if (cb)
+    {
+        cb(result, wxString::FromUTF8(role.c_str()));
+    }
 }
 
 
@@ -200,6 +232,12 @@ void AisStreamClient::SetStateCallback(StateCallback onStateChanged)
 {
     std::lock_guard<std::mutex> lock(m_stateCallbackMutex);
     m_onStateChanged = std::move(onStateChanged);
+}
+
+void AisStreamClient::SetRoleCallback(RoleCallback onRoleReceived)
+{
+    std::lock_guard<std::mutex> lock(m_stateCallbackMutex);
+    m_onRoleReceived = std::move(onRoleReceived);
 }
 
 void AisStreamClient::SetState(State state, const wxString& detail)

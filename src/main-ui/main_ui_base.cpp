@@ -62,6 +62,26 @@ DialogMainGuiBase::DialogMainGuiBase( wxWindow* parent, wxWindowID id, const wxS
 
 	bSizer2->Add( bSizer3, 1, wxEXPAND, 5 );
 
+	wxBoxSizer* bSizer131;
+	bSizer131 = new wxBoxSizer( wxHORIZONTAL );
+
+
+	bSizer131->Add( 0, 0, 1, wxEXPAND, 5 );
+
+	m_staticText12 = new wxStaticText( m_panel_stream, wxID_ANY, _("Role:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText12->Wrap( -1 );
+	bSizer131->Add( m_staticText12, 0, wxALL, 5 );
+
+	m_staticText_role = new wxStaticText( m_panel_stream, wxID_ANY, _("-"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText_role->Wrap( -1 );
+	bSizer131->Add( m_staticText_role, 0, wxALL, 5 );
+
+
+	bSizer131->Add( 0, 0, 1, wxEXPAND, 5 );
+
+
+	bSizer2->Add( bSizer131, 1, wxEXPAND, 5 );
+
 
 	bSizer2->Add( 0, 0, 1, wxEXPAND, 5 );
 

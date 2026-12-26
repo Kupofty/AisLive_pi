@@ -8,6 +8,7 @@
 #include <string>
 #include <thread>
 
+#include <json/forwards.h>
 #include <wx/string.h>
 
 namespace ix
@@ -48,6 +49,18 @@ public:
     // (e.g. the server's own error string on a rejected subscribe).
     using StateCallback = std::function<void(State, const wxString& detail)>;
 
+    // Access level reported by the server's "welcome" frame.
+    enum class Role
+    {
+        Anonymous,   // No token.
+        Personal,    // Personal token.
+        Feeder,      // Token currently earning the contributor (feeder) tier.
+        Other        // Any other role, e.g. partner or admin.
+    };
+
+    // name is the server's raw "role" string.
+    using RoleCallback = std::function<void(Role, const wxString& name)>;
+
     AisStreamClient();
     ~AisStreamClient();
 
@@ -61,6 +74,10 @@ public:
     // themselves. Call this before Start() to avoid missing the initial
     // transition; safe to call at any other time too.
     void SetStateCallback(StateCallback onStateChanged);
+
+    // Invoked from the background thread each time a welcome frame arrives
+    // (once per connection, including reconnects).
+    void SetRoleCallback(RoleCallback onRoleReceived);
 
     // When enabled, the connection is authenticated with the personal token
     // (Authorization: Bearer header) and the subscription area is unlocked to
@@ -94,6 +111,9 @@ private:
     // surfaced via the state callback).
     bool HandleMessage(const std::string& payload);
 
+    // Reads role/feeder from a welcome frame and reports it.
+    void HandleWelcome(const Json::Value& ev);
+
     std::string BuildSubscribeMessage(double latitude, double longitude, double boxSizeDegrees, bool activateVesselsFollowing, std::vector<uint32_t> mmsiList, bool snapshot, bool getOwnData) const;
     void SetState(State state, const wxString& detail = wxString());
 
@@ -113,10 +133,11 @@ private:
     bool m_useToken{false};
     std::string m_token;
 
-    // Guards m_onStateChanged against SetStateCallback() racing with a
-    // state transition fired from the background thread.
+    // Guards m_onStateChanged and m_onRoleReceived against their setters
+    // racing with calls fired from the background thread.
     std::mutex m_stateCallbackMutex;
     StateCallback m_onStateChanged;
+    RoleCallback m_onRoleReceived;
 };
 
 #endif // AIS_STREAM_CLIENT_H

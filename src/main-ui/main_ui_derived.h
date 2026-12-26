@@ -44,6 +44,7 @@ class DialogMainGui : public DialogMainGuiBase
         void StartAisStream();
         void RestartAisStream();
         void OnAisStreamStateChanged(AisStreamClient::State state, const wxString& detail);
+        void OnAisRoleReceived(AisStreamClient::Role role, const wxString& name);
         void updateSearchPosition(double lat, double lon);
 
         bool m_initialBoatPositionSet = false;
