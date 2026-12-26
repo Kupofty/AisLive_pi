@@ -36,7 +36,7 @@ void ProcessAisEvent(const Json::Value& ev, const std::function<void(const wxStr
     if (!ev.isMember("type") || ev["type"].asString() != "event")
       return;
 
-    // Skip filtered MMSI
+    // Skip filtered MMSI if enabled
     if(g_filterMMSI)
     {
       if (!ev.isMember("mmsi") || !ev["mmsi"].isNumeric())
@@ -47,7 +47,18 @@ void ProcessAisEvent(const Json::Value& ev, const std::function<void(const wxStr
         return;
     }
 
-    // Parse NMEA field
+    // Skip synthesized reports if disabled
+    if (!g_acceptSynthesizedReports)
+    {
+      if (ev.isMember("synthesized") &&
+          ev["synthesized"].isBool() &&
+          ev["synthesized"].asBool())
+      {
+        return;
+      }
+    }
+
+    // Parse NMEA field & Send to OCPN
     if (!ev.isMember("nmea") || !ev["nmea"].isArray())
       return;
 

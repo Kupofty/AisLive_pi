@@ -2,11 +2,13 @@
 
 
 --------------------------------------------------------------------------------------------
-## [v1.1.1] / yyyy-mm-dd
+## [v1.2.0] / yyyy-mm-dd
 
 ### Added
 - Accept !BSVDM inputs
-- Filter out your own MMSI to prevent your boat from being displayed as an AIS target
+- Option to filter out your own MMSI to prevent your boat from being displayed as an AIS target
+- Option to reject synthesized reports
+- Display user role on connection
 
 --------------------------------------------------------------------------------------------
 ## [v1.1.0] / 2026-11-20

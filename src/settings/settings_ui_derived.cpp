@@ -22,6 +22,7 @@ void DialogSettings::OnInit(wxInitDialogEvent& event)
   m_textCtrl_token->SetValue(g_openWatersToken);
   m_checkBox_filterMMSI->SetValue(g_filterMMSI);
   m_spinCtrl_myMMSI->SetValue(g_myMMSI);
+  m_checkBox_synthesizedReports->SetValue(g_acceptSynthesizedReports);
 
   Layout();
   Fit();
@@ -40,6 +41,7 @@ void DialogSettings::updateSettings()
   g_openWatersToken = m_textCtrl_token->GetValue();
   g_filterMMSI = m_checkBox_filterMMSI->IsChecked();
   g_myMMSI = m_spinCtrl_myMMSI->GetValue();
+  g_acceptSynthesizedReports = m_checkBox_synthesizedReports->GetValue();
 }
 
 

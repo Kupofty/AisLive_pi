@@ -17,14 +17,15 @@
 #include <wx/colour.h>
 #include <wx/settings.h>
 #include <wx/sizer.h>
+#include <wx/statline.h>
+#include <wx/stattext.h>
+#include <wx/spinctrl.h>
 #include <wx/panel.h>
 #include <wx/bitmap.h>
 #include <wx/image.h>
 #include <wx/icon.h>
 #include <wx/hyperlink.h>
-#include <wx/stattext.h>
 #include <wx/textctrl.h>
-#include <wx/spinctrl.h>
 #include <wx/notebook.h>
 #include <wx/button.h>
 #include <wx/dialog.h>
@@ -42,14 +43,16 @@ class DialogSettingsBase : public wxDialog
 		wxNotebook* m_notebook1;
 		wxPanel* m_panel_options;
 		wxCheckBox* m_checkBox_keepWindowActive;
+		wxStaticLine* m_staticline2;
+		wxCheckBox* m_checkBox_synthesizedReports;
+		wxStaticLine* m_staticline1;
+		wxCheckBox* m_checkBox_filterMMSI;
+		wxStaticText* m_staticText2;
+		wxSpinCtrl* m_spinCtrl_myMMSI;
 		wxPanel* m_panel_openwaters;
 		wxHyperlinkCtrl* m_hyperlink1;
 		wxStaticText* m_staticText4;
 		wxTextCtrl* m_textCtrl_token;
-		wxPanel* m_panel_mmsi;
-		wxCheckBox* m_checkBox_filterMMSI;
-		wxStaticText* m_staticText2;
-		wxSpinCtrl* m_spinCtrl_myMMSI;
 		wxPanel* m_panel_display;
 		wxCheckBox* m_checkBox_restoreWindowPos;
 		wxCheckBox* m_checkBox_restoreWindowSize;
@@ -64,7 +67,7 @@ class DialogSettingsBase : public wxDialog
 
 	public:
 
-		DialogSettingsBase( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = _("AisLive Plugin Preferences"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 350,300 ), long style = wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER );
+		DialogSettingsBase( wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = _("AisLive Plugin Preferences"), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 350,314 ), long style = wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER );
 
 		~DialogSettingsBase();
 

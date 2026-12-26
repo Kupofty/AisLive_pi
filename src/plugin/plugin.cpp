@@ -196,6 +196,7 @@ void Plugin::SaveSettings()
         configSettings->Write("FilterMMSI", g_filterMMSI);
         configSettings->Write("MyMMSI", g_myMMSI);
 
+        configSettings->Write("AcceptSynthesizedReports", g_acceptSynthesizedReports);
 
         // MMSI list
         wxString mmsiString;
@@ -247,6 +248,7 @@ void Plugin::LoadSettings()
         configSettings->Read("FilterMMSI", &g_filterMMSI, 1);
         configSettings->Read("MyMMSI", &g_myMMSI, 0);
 
+        configSettings->Read("AcceptSynthesizedReports", &g_acceptSynthesizedReports, 1);
 
         // MMSI list
         wxString mmsiString;

@@ -23,3 +23,5 @@ bool g_activateVesselsFollowing = 1;
 
 bool g_filterMMSI = 1;
 int g_myMMSI = 0;
+
+bool g_acceptSynthesizedReports = 1;

@@ -35,4 +35,6 @@ extern bool g_activateVesselsFollowing;
 extern bool g_filterMMSI;
 extern int g_myMMSI;
 
+extern bool g_acceptSynthesizedReports;
+
 #endif //GLOBAL_SETTINGS_H

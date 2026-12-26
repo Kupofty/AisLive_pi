@@ -21,9 +21,6 @@ DialogSettingsBase::DialogSettingsBase( wxWindow* parent, wxWindowID id, const w
 	wxBoxSizer* bSizer12;
 	bSizer12 = new wxBoxSizer( wxVERTICAL );
 
-
-	bSizer12->Add( 0, 0, 1, wxEXPAND, 5 );
-
 	wxBoxSizer* bSizer91;
 	bSizer91 = new wxBoxSizer( wxHORIZONTAL );
 
@@ -40,14 +37,62 @@ DialogSettingsBase::DialogSettingsBase( wxWindow* parent, wxWindowID id, const w
 
 	bSizer12->Add( bSizer91, 1, wxEXPAND, 5 );
 
+	m_staticline2 = new wxStaticLine( m_panel_options, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_HORIZONTAL );
+	bSizer12->Add( m_staticline2, 0, wxEXPAND | wxALL, 5 );
 
-	bSizer12->Add( 0, 0, 1, wxEXPAND, 5 );
+	wxBoxSizer* bSizer14;
+	bSizer14 = new wxBoxSizer( wxHORIZONTAL );
+
+
+	bSizer14->Add( 0, 0, 1, wxEXPAND, 5 );
+
+	m_checkBox_synthesizedReports = new wxCheckBox( m_panel_options, wxID_ANY, _("Accept synthesized reports"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_checkBox_synthesizedReports->SetValue(true);
+	bSizer14->Add( m_checkBox_synthesizedReports, 0, wxALIGN_CENTER|wxALL, 5 );
+
+
+	bSizer14->Add( 0, 0, 1, wxEXPAND, 5 );
+
+
+	bSizer12->Add( bSizer14, 1, wxEXPAND, 5 );
+
+	m_staticline1 = new wxStaticLine( m_panel_options, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_HORIZONTAL );
+	bSizer12->Add( m_staticline1, 0, wxEXPAND | wxALL, 5 );
+
+	wxBoxSizer* bSizer11;
+	bSizer11 = new wxBoxSizer( wxVERTICAL );
+
+	m_checkBox_filterMMSI = new wxCheckBox( m_panel_options, wxID_ANY, _("Filter out my own MMSI"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_checkBox_filterMMSI->SetValue(true);
+	bSizer11->Add( m_checkBox_filterMMSI, 0, wxALIGN_CENTER|wxALL, 5 );
+
+	wxBoxSizer* bSizer13;
+	bSizer13 = new wxBoxSizer( wxHORIZONTAL );
+
+
+	bSizer13->Add( 0, 0, 1, wxEXPAND, 5 );
+
+	m_staticText2 = new wxStaticText( m_panel_options, wxID_ANY, _("My MMSI:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText2->Wrap( -1 );
+	bSizer13->Add( m_staticText2, 0, wxALIGN_CENTER|wxALL, 5 );
+
+	m_spinCtrl_myMMSI = new wxSpinCtrl( m_panel_options, wxID_ANY, wxT("123456789"), wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 999999999, 123456789 );
+	bSizer13->Add( m_spinCtrl_myMMSI, 0, wxALIGN_CENTER|wxALL, 5 );
+
+
+	bSizer13->Add( 0, 0, 1, wxEXPAND, 5 );
+
+
+	bSizer11->Add( bSizer13, 1, wxEXPAND, 5 );
+
+
+	bSizer12->Add( bSizer11, 1, wxEXPAND, 5 );
 
 
 	m_panel_options->SetSizer( bSizer12 );
 	m_panel_options->Layout();
 	bSizer12->Fit( m_panel_options );
-	m_notebook1->AddPage( m_panel_options, _("Options"), false );
+	m_notebook1->AddPage( m_panel_options, _("Options"), true );
 	m_panel_openwaters = new wxPanel( m_notebook1, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
 	wxBoxSizer* bSizer92;
 	bSizer92 = new wxBoxSizer( wxVERTICAL );
@@ -78,45 +123,7 @@ DialogSettingsBase::DialogSettingsBase( wxWindow* parent, wxWindowID id, const w
 	m_panel_openwaters->SetSizer( bSizer92 );
 	m_panel_openwaters->Layout();
 	bSizer92->Fit( m_panel_openwaters );
-	m_notebook1->AddPage( m_panel_openwaters, _("Token"), true );
-	m_panel_mmsi = new wxPanel( m_notebook1, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
-	wxBoxSizer* bSizer11;
-	bSizer11 = new wxBoxSizer( wxVERTICAL );
-
-
-	bSizer11->Add( 0, 0, 1, wxEXPAND, 5 );
-
-	m_checkBox_filterMMSI = new wxCheckBox( m_panel_mmsi, wxID_ANY, _("Filter out my own MMSI"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_checkBox_filterMMSI->SetValue(true);
-	bSizer11->Add( m_checkBox_filterMMSI, 0, wxALIGN_CENTER|wxALL, 5 );
-
-	wxBoxSizer* bSizer13;
-	bSizer13 = new wxBoxSizer( wxHORIZONTAL );
-
-
-	bSizer13->Add( 0, 0, 1, wxEXPAND, 5 );
-
-	m_staticText2 = new wxStaticText( m_panel_mmsi, wxID_ANY, _("My MMSI:"), wxDefaultPosition, wxDefaultSize, 0 );
-	m_staticText2->Wrap( -1 );
-	bSizer13->Add( m_staticText2, 0, wxALIGN_CENTER|wxALL, 5 );
-
-	m_spinCtrl_myMMSI = new wxSpinCtrl( m_panel_mmsi, wxID_ANY, wxT("123456789"), wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 999999999, 123456789 );
-	bSizer13->Add( m_spinCtrl_myMMSI, 0, wxALIGN_CENTER|wxALL, 5 );
-
-
-	bSizer13->Add( 0, 0, 1, wxEXPAND, 5 );
-
-
-	bSizer11->Add( bSizer13, 1, wxEXPAND, 5 );
-
-
-	bSizer11->Add( 0, 0, 1, wxEXPAND, 5 );
-
-
-	m_panel_mmsi->SetSizer( bSizer11 );
-	m_panel_mmsi->Layout();
-	bSizer11->Fit( m_panel_mmsi );
-	m_notebook1->AddPage( m_panel_mmsi, _("MMSI"), false );
+	m_notebook1->AddPage( m_panel_openwaters, _("Token"), false );
 	m_panel_display = new wxPanel( m_notebook1, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
 	wxBoxSizer* sizerSettings;
 	sizerSettings = new wxBoxSizer( wxVERTICAL );
