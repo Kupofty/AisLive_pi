@@ -55,6 +55,7 @@ class DialogMainGui : public DialogMainGuiBase
         double m_searchLongitude = 0;
         double m_searchBoxSize = 1.0;
         bool m_getSnapshot = false;
+        bool m_getOwnData = false;
 };
 
 #endif //DIALOG_MAIN_GUI

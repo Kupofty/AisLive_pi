@@ -162,7 +162,7 @@ DialogMainGuiBase::DialogMainGuiBase( wxWindow* parent, wxWindowID id, const wxS
 	m_panel_stream->SetSizer( bSizer2 );
 	m_panel_stream->Layout();
 	bSizer2->Fit( m_panel_stream );
-	m_notebook->AddPage( m_panel_stream, _("AIS Stream"), false );
+	m_notebook->AddPage( m_panel_stream, _("AIS Stream"), true );
 	m_panel_mmsiList = new wxPanel( m_notebook, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
 	wxBoxSizer* bSizer13;
 	bSizer13 = new wxBoxSizer( wxHORIZONTAL );
@@ -241,7 +241,7 @@ DialogMainGuiBase::DialogMainGuiBase( wxWindow* parent, wxWindowID id, const wxS
 	m_panel_mmsiList->SetSizer( bSizer13 );
 	m_panel_mmsiList->Layout();
 	bSizer13->Fit( m_panel_mmsiList );
-	m_notebook->AddPage( m_panel_mmsiList, _("Followed vessels"), true );
+	m_notebook->AddPage( m_panel_mmsiList, _("Followed vessels"), false );
 
 	bSizer8->Add( m_notebook, 1, wxEXPAND | wxALL, 5 );
 

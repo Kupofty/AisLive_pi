@@ -113,7 +113,8 @@ AisStreamClient::~AisStreamClient()
 ////////////////
 std::string AisStreamClient::BuildSubscribeMessage(double latitude, double longitude, double boxSizeDegrees,
                                                    bool activateVesselsFollowing, std::vector<uint32_t> mmsiList = {},
-                                                   bool snapshot = true) const
+                                                   bool snapshot = false,
+                                                   bool getOwnData = false) const
 {
     // Clamp the GUI-selected box size to what the current auth mode allows.
     const double maxBoxSizeDegrees = m_useToken ? kTokenMaxBoxSizeDegrees : kStandardMaxBoxSizeDegrees;
@@ -147,6 +148,8 @@ std::string AisStreamClient::BuildSubscribeMessage(double latitude, double longi
         sub_msg["mmsi"] = mmsiArray;
 
     sub_msg["snapshot"] = snapshot;
+
+    sub_msg["own"] = getOwnData;
 
     Json::FastWriter writer;
     std::string sub_str = writer.write(sub_msg);
@@ -236,7 +239,7 @@ bool AisStreamClient::IsStreaming() const
     return m_streaming.load();
 }
 
-void AisStreamClient::Start(double latitude, double longitude, double boxSizeDegrees, bool activateVesselsFollowing, std::vector<uint32_t> mmsiList, bool snapshot, SentenceCallback onSentence)
+void AisStreamClient::Start(double latitude, double longitude, double boxSizeDegrees, bool activateVesselsFollowing, std::vector<uint32_t> mmsiList, bool snapshot, bool getOwnData, SentenceCallback onSentence)
 {
     if (m_streaming.load())
     {
@@ -267,7 +270,7 @@ void AisStreamClient::Start(double latitude, double longitude, double boxSizeDeg
     m_onSentence = std::move(onSentence);
     m_streaming = true;
     m_thread = std::thread(&AisStreamClient::SupervisorFunc, this,
-                           BuildSubscribeMessage(latitude, longitude, boxSizeDegrees, activateVesselsFollowing, mmsiList, snapshot),
+                           BuildSubscribeMessage(latitude, longitude, boxSizeDegrees, activateVesselsFollowing, mmsiList, snapshot, getOwnData),
                            std::move(authToken));
 }
 
@@ -438,7 +441,7 @@ void AisStreamClient::Stop()
     }
 }
 
-void AisStreamClient::Restart(double latitude, double longitude, double boxSizeDegrees, bool activateVesselsFollowing, std::vector<uint32_t> mmsiList, bool snapshot, SentenceCallback onSentence)
+void AisStreamClient::Restart(double latitude, double longitude, double boxSizeDegrees, bool activateVesselsFollowing, std::vector<uint32_t> mmsiList, bool snapshot, bool getOwnData, SentenceCallback onSentence)
 {
     if (!m_streaming.load())
     {
@@ -446,5 +449,5 @@ void AisStreamClient::Restart(double latitude, double longitude, double boxSizeD
     }
 
     Stop();
-    Start(latitude, longitude, boxSizeDegrees, activateVesselsFollowing, mmsiList, snapshot, std::move(onSentence));
+    Start(latitude, longitude, boxSizeDegrees, activateVesselsFollowing, mmsiList, snapshot, getOwnData, std::move(onSentence));
 }

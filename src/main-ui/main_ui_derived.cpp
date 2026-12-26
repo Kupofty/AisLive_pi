@@ -421,17 +421,15 @@ void DialogMainGui::StartAisStream()
     // when the dialog is destroyed - Plugin::DeInit() deletes the dialog
     // (joining the stream thread) before destroy_pi() frees the plugin, so
     // a queued event can never run against a dead plugin.
-    m_aisStream.Start(m_searchLatitude, m_searchLongitude, m_searchBoxSize, g_activateVesselsFollowing, g_mmsiList, m_getSnapshot,
+    m_aisStream.Start(m_searchLatitude, m_searchLongitude, m_searchBoxSize, g_activateVesselsFollowing, g_mmsiList, m_getSnapshot, m_getOwnData,
                       [this](const wxString& sentence)
-                      {
-                          CallAfter([this, sentence]()
-                                    {
-                                        if (plugin)
-                                        {
-                                            plugin->sendNmeaSentence(sentence);
-                                        }
-                                    });
-                      });
+    {
+      CallAfter([this, sentence]()
+      {
+        if (plugin)
+            plugin->sendNmeaSentence(sentence);
+      });
+    });
 }
 
 void DialogMainGui::StopAisStream()
@@ -453,7 +451,7 @@ void DialogMainGui::RestartAisStream()
 
     // Same marshaling as StartAisStream: the callback runs on the websocket
     // thread and the plugin API must only be called from the GUI thread.
-    m_aisStream.Restart(m_searchLatitude, m_searchLongitude, m_searchBoxSize, g_activateVesselsFollowing, g_mmsiList, m_getSnapshot,
+    m_aisStream.Restart(m_searchLatitude, m_searchLongitude, m_searchBoxSize, g_activateVesselsFollowing, g_mmsiList, m_getSnapshot, m_getOwnData,
                         [this](const wxString& sentence)
                         {
                             CallAfter([this, sentence]()
