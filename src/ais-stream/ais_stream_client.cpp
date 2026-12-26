@@ -1,14 +1,15 @@
 #include "ais_stream_client.h"
+#include "settings/global_settings.h"
 
 #include <algorithm>
 #include <chrono>
+#include <json/json.h>
 
 #include <ixwebsocket/IXNetSystem.h>
 #include <ixwebsocket/IXWebSocket.h>
 #include <ixwebsocket/IXWebSocketHttpHeaders.h>
 #include <ixwebsocket/IXWebSocketMessageType.h>
 
-#include <json/json.h>
 
 
 namespace {
@@ -31,9 +32,22 @@ constexpr double kTokenMaxBoxSizeDegrees    = 20.0;
 
 void ProcessAisEvent(const Json::Value& ev, const std::function<void(const wxString&)>& sendSentence)
 {
+    // Welcome message
     if (!ev.isMember("type") || ev["type"].asString() != "event")
-      return; // welcome/control message, not an AIS report
+      return;
 
+    // Skip filtered MMSI
+    if(g_filterMMSI)
+    {
+      if (!ev.isMember("mmsi") || !ev["mmsi"].isNumeric())
+        return;
+
+      const int mmsi = ev["mmsi"].asUInt();
+      if (mmsi == g_myMMSI)
+        return;
+    }
+
+    // Parse NMEA field
     if (!ev.isMember("nmea") || !ev["nmea"].isArray())
       return;
 
@@ -44,8 +58,7 @@ void ProcessAisEvent(const Json::Value& ev, const std::function<void(const wxStr
 
       std::string raw = sentence.asString();
 
-      // Remove optional NMEA tag block / receiver metadata.
-      // Example: \s:2573010,c:1787234980*03\!BSVDM,...
+      // Remove optional NMEA tag block / receiver metadata (Example: \s:2573010,c:1787234980*03\!BSVDM...)
       size_t pos = raw.find('!');
 
       if (pos == std::string::npos)

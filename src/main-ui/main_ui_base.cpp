@@ -173,7 +173,7 @@ DialogMainGuiBase::DialogMainGuiBase( wxWindow* parent, wxWindowID id, const wxS
 
 	bSizer12->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_spinCtrl_followedMMSI = new wxSpinCtrl( m_panel_mmsiList, wxID_ANY, wxT("227000000"), wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 100000000, 999999999, 227000000 );
+	m_spinCtrl_followedMMSI = new wxSpinCtrl( m_panel_mmsiList, wxID_ANY, wxT("123456789"), wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 0, 999999999, 123456789 );
 	bSizer12->Add( m_spinCtrl_followedMMSI, 0, wxALIGN_CENTER|wxALL|wxEXPAND, 5 );
 
 	m_textCtrl_mmsiComment = new wxTextCtrl( m_panel_mmsiList, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0 );

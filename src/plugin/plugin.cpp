@@ -175,6 +175,7 @@ void Plugin::SaveSettings()
     {
         configSettings->SetPath("/PlugIns/AisLivePlugin");
 
+        //Display
         configSettings->Write("RestoreWindowSize", g_restoreWindowSize);
         configSettings->Write("WindowWidth", g_windowWidth);
         configSettings->Write("WindowHeight", g_windowHeight);
@@ -183,6 +184,7 @@ void Plugin::SaveSettings()
         configSettings->Write("WindowPosX", g_windowPosX);
         configSettings->Write("WindowPosY", g_windowPosY);
 
+        //Options
         configSettings->Write("KeepWindowActive", g_keepWindowActive);
 
         configSettings->Write("LastSearchBoxSize", g_lastSearchBoxSize);
@@ -190,6 +192,10 @@ void Plugin::SaveSettings()
         configSettings->Write("OpenWatersToken", g_openWatersToken);
 
         configSettings->Write("ActivateVesselsFollowing", g_activateVesselsFollowing);
+
+        configSettings->Write("FilterMMSI", g_filterMMSI);
+        configSettings->Write("MyMMSI", g_myMMSI);
+
 
         // MMSI list
         wxString mmsiString;
@@ -237,6 +243,10 @@ void Plugin::LoadSettings()
         configSettings->Read("OpenWatersToken", &g_openWatersToken, wxString{});
 
         configSettings->Read("ActivateVesselsFollowing", &g_activateVesselsFollowing, 1);
+
+        configSettings->Read("FilterMMSI", &g_filterMMSI, 1);
+        configSettings->Read("MyMMSI", &g_myMMSI, 0);
+
 
         // MMSI list
         wxString mmsiString;

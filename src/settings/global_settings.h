@@ -32,5 +32,7 @@ extern std::vector<uint32_t> g_mmsiList;
 extern std::vector<wxString> g_mmsiListNames;
 extern bool g_activateVesselsFollowing;
 
+extern bool g_filterMMSI;
+extern int g_myMMSI;
 
 #endif //GLOBAL_SETTINGS_H

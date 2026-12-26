@@ -20,6 +20,8 @@ void DialogSettings::OnInit(wxInitDialogEvent& event)
   m_checkBox_restoreWindowSize->SetValue(g_restoreWindowSize);
   m_checkBox_keepWindowActive->SetValue(g_keepWindowActive);
   m_textCtrl_token->SetValue(g_openWatersToken);
+  m_checkBox_filterMMSI->SetValue(g_filterMMSI);
+  m_spinCtrl_myMMSI->SetValue(g_myMMSI);
 
   Layout();
   Fit();
@@ -36,6 +38,8 @@ void DialogSettings::updateSettings()
   g_restoreWindowSize = m_checkBox_restoreWindowSize->IsChecked();
   g_keepWindowActive = m_checkBox_keepWindowActive->IsChecked();
   g_openWatersToken = m_textCtrl_token->GetValue();
+  g_filterMMSI = m_checkBox_filterMMSI->IsChecked();
+  g_myMMSI = m_spinCtrl_myMMSI->GetValue();
 }
 
 

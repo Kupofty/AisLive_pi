@@ -24,6 +24,7 @@
 #include <wx/hyperlink.h>
 #include <wx/stattext.h>
 #include <wx/textctrl.h>
+#include <wx/spinctrl.h>
 #include <wx/notebook.h>
 #include <wx/button.h>
 #include <wx/dialog.h>
@@ -45,6 +46,10 @@ class DialogSettingsBase : public wxDialog
 		wxHyperlinkCtrl* m_hyperlink1;
 		wxStaticText* m_staticText4;
 		wxTextCtrl* m_textCtrl_token;
+		wxPanel* m_panel_mmsi;
+		wxCheckBox* m_checkBox_filterMMSI;
+		wxStaticText* m_staticText2;
+		wxSpinCtrl* m_spinCtrl_myMMSI;
 		wxPanel* m_panel_display;
 		wxCheckBox* m_checkBox_restoreWindowPos;
 		wxCheckBox* m_checkBox_restoreWindowSize;

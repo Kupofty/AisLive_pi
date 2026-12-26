@@ -6,6 +6,7 @@
 
 ### Added
 - Accept !BSVDM inputs
+- Filter out your own MMSI to prevent your boat from being displayed as an AIS target
 
 --------------------------------------------------------------------------------------------
 ## [v1.1.0] / 2026-11-20

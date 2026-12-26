@@ -20,3 +20,6 @@ wxString g_openWatersToken = "";
 std::vector<uint32_t> g_mmsiList = {};
 std::vector<wxString> g_mmsiListNames = {};
 bool g_activateVesselsFollowing = 1;
+
+bool g_filterMMSI = 1;
+int g_myMMSI = 0;
