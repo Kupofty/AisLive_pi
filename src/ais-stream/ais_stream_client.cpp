@@ -181,6 +181,18 @@ bool AisStreamClient::HandleMessage(const std::string& payload)
 
     if (reader.parse(payload, ev))
     {
+        // Report every frame as received, before any filtering.
+        ReportCallback reportCb;
+        {
+            std::lock_guard<std::mutex> lock(m_stateCallbackMutex);
+            reportCb = m_onReport;
+        }
+        if (reportCb)
+        {
+            Json::StyledWriter writer;
+            reportCb(writer.write(ev));
+        }
+
         // e.g. {"type":"error","error":"concurrent streams per address
         // exceeded"}; the server closes the connection after sending it, so
         // surface the reason and let the caller pace the retry.
@@ -243,6 +255,12 @@ void AisStreamClient::SetStateCallback(StateCallback onStateChanged)
 {
     std::lock_guard<std::mutex> lock(m_stateCallbackMutex);
     m_onStateChanged = std::move(onStateChanged);
+}
+
+void AisStreamClient::SetReportCallback(ReportCallback onReport)
+{
+    std::lock_guard<std::mutex> lock(m_stateCallbackMutex);
+    m_onReport = std::move(onReport);
 }
 
 void AisStreamClient::SetRoleCallback(RoleCallback onRoleReceived)

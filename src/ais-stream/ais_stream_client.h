@@ -61,6 +61,9 @@ public:
     // name is the server's raw "role" string.
     using RoleCallback = std::function<void(Role, const wxString& name)>;
 
+    // Any incoming frame (welcome, event, error...) as indented UTF-8 JSON.
+    using ReportCallback = std::function<void(const std::string& json)>;
+
     AisStreamClient();
     ~AisStreamClient();
 
@@ -78,6 +81,9 @@ public:
     // Invoked from the background thread each time a welcome frame arrives
     // (once per connection, including reconnects).
     void SetRoleCallback(RoleCallback onRoleReceived);
+
+    // Invoked from the background thread for every incoming frame.
+    void SetReportCallback(ReportCallback onReport);
 
     // When enabled, the connection is authenticated with the personal token
     // (Authorization: Bearer header) and the subscription area is unlocked to
@@ -133,11 +139,12 @@ private:
     bool m_useToken{false};
     std::string m_token;
 
-    // Guards m_onStateChanged and m_onRoleReceived against their setters
+    // Guards the state, role and report callbacks against their setters
     // racing with calls fired from the background thread.
     std::mutex m_stateCallbackMutex;
     StateCallback m_onStateChanged;
     RoleCallback m_onRoleReceived;
+    ReportCallback m_onReport;
 };
 
 #endif // AIS_STREAM_CLIENT_H

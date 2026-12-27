@@ -47,6 +47,12 @@ class DialogMainGui : public DialogMainGuiBase
         void OnAisRoleReceived(AisStreamClient::Role role, const wxString& name);
         void updateSearchPosition(double lat, double lon);
 
+        // Debug tab: hidden by default, toggled with Ctrl+Shift+D.
+        void ShowDebugTab(bool show);
+
+        int m_debugTabIndex = wxNOT_FOUND; // position to restore the tab to
+        wxString m_debugTabTitle;
+
         bool m_initialBoatPositionSet = false;
         bool m_followBoatMode = true;
 

@@ -70,6 +70,8 @@ class DialogMainGuiBase : public wxDialog
 		wxDataViewListCtrl* m_dataViewListCtrl_followedVessels;
 		wxButton* m_button_deleteMmsiFromList;
 		wxButton* m_button_clearMmsiList;
+		wxPanel* m_panel_debug;
+		wxTextCtrl* m_textCtrl_report;
 
 		// Virtual event handlers, override them in your derived class
 		virtual void OnClose( wxCloseEvent& event ) { event.Skip(); }

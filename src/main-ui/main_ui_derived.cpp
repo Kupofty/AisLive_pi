@@ -44,6 +44,20 @@ DialogMainGui::DialogMainGui(wxWindow* parent, wxWindowID id, const wxString& ti
     //Always open on first tab
     m_notebook->SetSelection(0);
 
+    ShowDebugTab(false);
+
+    // CHAR_HOOK sees key presses whichever control in the dialog has focus.
+    Bind(wxEVT_CHAR_HOOK, [this](wxKeyEvent& event)
+    {
+        if (event.GetModifiers() == (wxMOD_CONTROL | wxMOD_SHIFT) && event.GetKeyCode() == 'D')
+        {
+            ShowDebugTab(m_notebook->FindPage(m_panel_debug) == wxNOT_FOUND);
+            return;
+        }
+
+        event.Skip(); // leave all other keys to the dialog
+    });
+
     // Init wx widgets
     updateSearchBoxSize(g_lastSearchBoxSize);
     m_checkBox_activateVesselFollowing->SetValue(g_activateVesselsFollowing);
@@ -102,6 +116,16 @@ DialogMainGui::DialogMainGui(wxWindow* parent, wxWindowID id, const wxString& ti
         });
 
     m_staticText_role->SetLabel("-"); // unknown until connected
+
+    // Each incoming frame replaces the text; nothing else clears it.
+    m_aisStream.SetReportCallback(
+        [this](const std::string& json)
+        {
+            this->CallAfter([this, json]()
+                            {
+                                m_textCtrl_report->ChangeValue(wxString::FromUTF8(json.c_str()));
+                            });
+        });
 
     Layout();
 }
@@ -530,6 +554,27 @@ void DialogMainGui::OnAisRoleReceived(AisStreamClient::Role role, const wxString
     }
 
     m_staticText_role->SetLabel(label);
+    Layout();
+}
+
+void DialogMainGui::ShowDebugTab(bool show)
+{
+    const int index = m_notebook->FindPage(m_panel_debug);
+
+    if (show && index == wxNOT_FOUND && m_debugTabIndex != wxNOT_FOUND)
+    {
+        m_panel_debug->Show();
+        m_notebook->InsertPage(m_debugTabIndex, m_panel_debug, m_debugTabTitle, false);
+    }
+    else if (!show && index != wxNOT_FOUND)
+    {
+        // RemovePage() keeps the panel and its controls alive.
+        m_debugTabIndex = index;
+        m_debugTabTitle = m_notebook->GetPageText(index);
+        m_notebook->RemovePage(index);
+        m_panel_debug->Hide();
+    }
+
     Layout();
 }
 

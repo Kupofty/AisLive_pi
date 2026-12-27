@@ -262,6 +262,18 @@ DialogMainGuiBase::DialogMainGuiBase( wxWindow* parent, wxWindowID id, const wxS
 	m_panel_mmsiList->Layout();
 	bSizer13->Fit( m_panel_mmsiList );
 	m_notebook->AddPage( m_panel_mmsiList, _("Followed vessels"), false );
+	m_panel_debug = new wxPanel( m_notebook, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL );
+	wxBoxSizer* bSizer132;
+	bSizer132 = new wxBoxSizer( wxVERTICAL );
+
+	m_textCtrl_report = new wxTextCtrl( m_panel_debug, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_DONTWRAP|wxTE_MULTILINE|wxTE_READONLY );
+	bSizer132->Add( m_textCtrl_report, 1, wxALL|wxEXPAND, 5 );
+
+
+	m_panel_debug->SetSizer( bSizer132 );
+	m_panel_debug->Layout();
+	bSizer132->Fit( m_panel_debug );
+	m_notebook->AddPage( m_panel_debug, _("Reports"), false );
 
 	bSizer8->Add( m_notebook, 1, wxEXPAND | wxALL, 5 );
 

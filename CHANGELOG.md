@@ -9,6 +9,7 @@
 - Option to filter out your own MMSI to prevent your boat from being displayed as an AIS target
 - Option to reject synthesized reports
 - Display user role on connection
+- Add reports logs (debug mode)
 
 --------------------------------------------------------------------------------------------
 ## [v1.1.0] / 2026-11-20
