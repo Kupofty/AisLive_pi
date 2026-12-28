@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 16:06+0100\n"
+"POT-Creation-Date: 2026-12-27 23:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,104 +30,136 @@ msgstr ""
 msgid "Not running"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:80
+#: src/main-ui/main_ui_base.cpp:71
+msgid "Role:"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:75
+msgid "-"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:100
+msgid "Publish AIVDO"
+msgstr ""
+
+#: src/main-ui/main_ui_base.cpp:103
 msgid "Follow boat"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:105
+#: src/main-ui/main_ui_base.cpp:128
 msgid "Search position: "
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:109
+#: src/main-ui/main_ui_base.cpp:132
 msgid "Lat:"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:113
+#: src/main-ui/main_ui_base.cpp:136
 msgid "0° N"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:117
+#: src/main-ui/main_ui_base.cpp:140
 msgid "/"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:121
+#: src/main-ui/main_ui_base.cpp:144
 msgid "Lon:"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:125
+#: src/main-ui/main_ui_base.cpp:148
 msgid "0° E"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:141
+#: src/main-ui/main_ui_base.cpp:164
 msgid "Search box size:"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:145
+#: src/main-ui/main_ui_base.cpp:168
 msgid "1° x 1°"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:165
+#: src/main-ui/main_ui_base.cpp:188
 msgid "AIS Stream"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:190
+#: src/main-ui/main_ui_base.cpp:213
 msgid "Add to list"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:196
+#: src/main-ui/main_ui_base.cpp:219
 msgid "Activate"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:209
+#: src/main-ui/main_ui_base.cpp:232
 msgid "MMSI list"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:222
+#: src/main-ui/main_ui_base.cpp:245
 msgid "Delete"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:228
+#: src/main-ui/main_ui_base.cpp:251
 msgid "Clear all"
 msgstr ""
 
-#: src/main-ui/main_ui_base.cpp:244
+#: src/main-ui/main_ui_base.cpp:267
 msgid "Followed vessels"
 msgstr ""
 
-#: src/main-ui/main_ui_base.h:88
+#: src/main-ui/main_ui_base.cpp:279
+msgid "Reports"
+msgstr ""
+
+#: src/main-ui/main_ui_base.h:93
 msgid "AisLive Plugin"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:53
+#: src/main-ui/main_ui_derived.cpp:74
 msgid "MMSI"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:56
+#: src/main-ui/main_ui_derived.cpp:77
 msgid "Name"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:74
+#: src/main-ui/main_ui_derived.cpp:95
 msgid "Vessel name..."
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:474
+#: src/main-ui/main_ui_derived.cpp:519
 msgid "Stopped"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:478
+#: src/main-ui/main_ui_derived.cpp:524
 msgid "Connecting..."
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:482
+#: src/main-ui/main_ui_derived.cpp:529
 msgid "Running"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:488
+#: src/main-ui/main_ui_derived.cpp:535
 msgid "Unknown error"
 msgstr ""
 
-#: src/main-ui/main_ui_derived.cpp:489
+#: src/main-ui/main_ui_derived.cpp:536
 msgid "Error"
+msgstr ""
+
+#: src/main-ui/main_ui_derived.cpp:550
+msgid "Anonymous"
+msgstr ""
+
+#: src/main-ui/main_ui_derived.cpp:554
+msgid "Personal"
+msgstr ""
+
+#: src/main-ui/main_ui_derived.cpp:558
+msgid "Contributor"
+msgstr ""
+
+#: src/main-ui/main_ui_derived.cpp:562
+msgid "Unknown"
 msgstr ""
 
 #: src/main-ui/main_ui_derived.h:14
@@ -154,50 +186,62 @@ msgstr ""
 msgid "AisLive..."
 msgstr ""
 
-#: src/plugin/plugin.cpp:307
+#: src/plugin/plugin.cpp:334
 msgid "AisLive Preferences"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:33
+#: src/settings/settings_ui_base.cpp:30
 msgid "Keep transmitting when window is closed"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:50
+#: src/settings/settings_ui_base.cpp:49
+msgid "Accept synthesized reports"
+msgstr ""
+
+#: src/settings/settings_ui_base.cpp:65
+msgid "Filter out my MMSI reports"
+msgstr ""
+
+#: src/settings/settings_ui_base.cpp:75
+msgid "MMSI:"
+msgstr ""
+
+#: src/settings/settings_ui_base.cpp:95
 msgid "Options"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:58
+#: src/settings/settings_ui_base.cpp:103
 msgid "Get your token here!"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:64
+#: src/settings/settings_ui_base.cpp:109
 msgid "My token:"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:81
+#: src/settings/settings_ui_base.cpp:126
 msgid "Token"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:92
+#: src/settings/settings_ui_base.cpp:137
 msgid "Restore last window position"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:108
+#: src/settings/settings_ui_base.cpp:153
 msgid "Restore last window size"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:122
+#: src/settings/settings_ui_base.cpp:167
 msgid "Display"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:132
+#: src/settings/settings_ui_base.cpp:177
 msgid "OK"
 msgstr ""
 
-#: src/settings/settings_ui_base.cpp:135
+#: src/settings/settings_ui_base.cpp:180
 msgid "Apply"
 msgstr ""
 
-#: src/settings/settings_ui_base.h:62 src/settings/settings_ui_derived.h:17
+#: src/settings/settings_ui_base.h:70 src/settings/settings_ui_derived.h:17
 msgid "AisLive Plugin Preferences"
 msgstr ""

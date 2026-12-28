@@ -50,6 +50,7 @@ class DialogMainGuiBase : public wxDialog
 		wxStaticText* m_staticText12;
 		wxStaticText* m_staticText_role;
 		wxStaticLine* m_staticline1;
+		wxCheckBox* m_checkBox_publishOwnData;
 		wxCheckBox* m_checkBox_followBoatMode;
 		wxStaticLine* m_staticline2;
 		wxStaticText* m_staticText9;

@@ -2,6 +2,9 @@
 #include <algorithm>
 #include <cstdint>
 
+#include <wx/msgdlg.h>
+#include <wx/utils.h>
+
 #include "main_ui_derived.h"
 #include "settings/global_settings.h"
 #include "plugin/plugin.h"
@@ -33,6 +36,26 @@ bool HasToken()
     return !token.empty();
 }
 
+// Asks the user to accept the contributor agreement before the first publish.
+// Returns true only if the user clicks Yes.
+bool AskToAcceptAgreement(wxWindow* parent)
+{
+    const wxString url = "https://openwaters.io/ais/contributor-agreement/";
+
+    wxMessageDialog dialog(parent,
+        wxString::Format(_("You have to read and accept the user agreement before publishing data:\n\n%s\n\nDo you accept the agreement?"), url),
+        _("User agreement"),
+        wxYES_NO | wxNO_DEFAULT | wxHELP | wxICON_WARNING);
+    dialog.SetHelpLabel(_("Read agreement"));
+
+    // "Read agreement" opens the browser, then the question is shown again.
+    int answer;
+    while ((answer = dialog.ShowModal()) == wxID_HELP)
+        wxLaunchDefaultBrowser(url);
+
+    return answer == wxID_YES;
+}
+
 } // namespace
 
 
@@ -45,6 +68,31 @@ DialogMainGui::DialogMainGui(wxWindow* parent, wxWindowID id, const wxString& ti
     m_notebook->SetSelection(0);
 
     ShowDebugTab(false);
+    updatePublishCheckbox();
+
+    // Remember the user's choice; saved with the other settings.
+    m_checkBox_publishOwnData->Bind(wxEVT_CHECKBOX, [this](wxCommandEvent& event)
+    {
+        if (event.IsChecked() && !g_publishFirstWarning)
+        {
+            // Stay unticked while the question is open, so nothing is published
+            // before the user has accepted.
+            m_checkBox_publishOwnData->SetValue(false);
+
+            if (!AskToAcceptAgreement(this))
+            {
+                g_publishOwnData = false;
+                wxMessageBox(_("You can't publish data without accepting the user agreement."),
+                             _("User agreement"), wxOK | wxICON_INFORMATION, this);
+                return;
+            }
+
+            g_publishFirstWarning = true;
+            m_checkBox_publishOwnData->SetValue(true);
+        }
+
+        g_publishOwnData = m_checkBox_publishOwnData->IsChecked();
+    });
 
     // CHAR_HOOK sees key presses whichever control in the dialog has focus.
     Bind(wxEVT_CHAR_HOOK, [this](wxKeyEvent& event)
@@ -117,10 +165,13 @@ DialogMainGui::DialogMainGui(wxWindow* parent, wxWindowID id, const wxString& ti
 
     m_staticText_role->SetLabel("-"); // unknown until connected
 
-    // Each incoming frame replaces the text; nothing else clears it.
+    // Each incoming frame replaces (except ack) the text; nothing else clears it.
     m_aisStream.SetReportCallback(
         [this](const std::string& json)
         {
+            if (json.find("\"ack\"") != std::string::npos)
+                return;
+
             this->CallAfter([this, json]()
                             {
                                 m_textCtrl_report->ChangeValue(wxString::FromUTF8(json.c_str()));
@@ -578,10 +629,37 @@ void DialogMainGui::ShowDebugTab(bool show)
     Layout();
 }
 
+void DialogMainGui::publishOwnData(const wxString& sentence)
+{
+    if (!m_checkBox_publishOwnData->IsChecked())
+        return;
+
+    wxString nmea = sentence;
+    nmea.Trim(true).Trim(false); // drop the trailing CR/LF
+
+    // Own vessel only. This also keeps downloaded targets (!AIVDM, !BSVDM),
+    // which OpenCPN hands back to plugins, from being uploaded again.
+    if (!nmea.StartsWith("!AIVDO,"))
+        return;
+
+    m_aisStream.Publish(std::string(nmea.ToUTF8()));
+}
+
+void DialogMainGui::updatePublishCheckbox()
+{
+    const bool hasToken = HasToken();
+
+    // Without a token the box shows unticked, but the saved choice is kept.
+    m_checkBox_publishOwnData->SetValue(hasToken && g_publishOwnData && g_publishFirstWarning);
+
+    m_checkBox_publishOwnData->Enable(hasToken);
+}
+
 void DialogMainGui::refreshTokenState()
 {
     m_aisStream.SetToken(g_openWatersToken);
     m_aisStream.SetTokenEnabled(HasToken());
 
+    updatePublishCheckbox();
     updateSearchBoxSize(m_slider_searchBoxSize->GetValue());
 }

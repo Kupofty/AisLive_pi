@@ -25,3 +25,6 @@ bool g_filterMMSI = 1;
 int g_myMMSI = 0;
 
 bool g_acceptSynthesizedReports = 1;
+
+bool g_publishFirstWarning = 0;
+bool g_publishOwnData = 0;

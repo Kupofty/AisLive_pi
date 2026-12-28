@@ -10,6 +10,7 @@
 - Option to reject synthesized reports
 - Display user role on connection
 - Add reports logs (debug mode)
+- Publish own ship position (AIVDO)
 
 --------------------------------------------------------------------------------------------
 ## [v1.1.0] / 2026-11-20

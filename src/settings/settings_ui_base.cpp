@@ -62,7 +62,7 @@ DialogSettingsBase::DialogSettingsBase( wxWindow* parent, wxWindowID id, const w
 	wxBoxSizer* bSizer11;
 	bSizer11 = new wxBoxSizer( wxVERTICAL );
 
-	m_checkBox_filterMMSI = new wxCheckBox( m_panel_options, wxID_ANY, _("Filter out my own MMSI"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_checkBox_filterMMSI = new wxCheckBox( m_panel_options, wxID_ANY, _("Filter out my MMSI reports"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_checkBox_filterMMSI->SetValue(true);
 	bSizer11->Add( m_checkBox_filterMMSI, 0, wxALIGN_CENTER|wxALL, 5 );
 
@@ -72,7 +72,7 @@ DialogSettingsBase::DialogSettingsBase( wxWindow* parent, wxWindowID id, const w
 
 	bSizer13->Add( 0, 0, 1, wxEXPAND, 5 );
 
-	m_staticText2 = new wxStaticText( m_panel_options, wxID_ANY, _("My MMSI:"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_staticText2 = new wxStaticText( m_panel_options, wxID_ANY, _("MMSI:"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_staticText2->Wrap( -1 );
 	bSizer13->Add( m_staticText2, 0, wxALIGN_CENTER|wxALL, 5 );
 

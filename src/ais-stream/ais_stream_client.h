@@ -106,6 +106,11 @@ public:
     // already streaming.
     void Restart(double latitude, double longitude, double boxSizeDegrees, bool activateVesselsFollowing, std::vector<uint32_t> mmsiList, bool snapshot, bool getOwnData, SentenceCallback onSentence);
 
+    // Publishes one NMEA sentence on the open connection. Returns false if it
+    // was not sent (not streaming, no token, or not connected). Call from the
+    // GUI thread.
+    bool Publish(const std::string& sentence);
+
     // True from Start() until Stop(), including while reconnecting.
     bool IsStreaming() const;
 

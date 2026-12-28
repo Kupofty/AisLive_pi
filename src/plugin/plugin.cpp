@@ -73,7 +73,8 @@ int Plugin::Init()
     return  ( INSTALLS_TOOLBAR_TOOL  //Add toolbar icon
             | WANTS_PREFERENCES      //Add "Preferences" button in plugin catalogue
             | WANTS_CURSOR_LATLON    //Enable SetCursorLatLon()
-            | WANTS_NMEA_EVENTS);    //Enable SetPositionFix
+            | WANTS_NMEA_EVENTS      //Enable SetPositionFix
+            | WANTS_AIS_SENTENCES);  //Enable SetAISSentence
 }
 
 bool Plugin::DeInit()
@@ -198,6 +199,9 @@ void Plugin::SaveSettings()
 
         configSettings->Write("AcceptSynthesizedReports", g_acceptSynthesizedReports);
 
+        configSettings->Write("PublishFirstWarning", g_publishFirstWarning);
+        configSettings->Write("PublishOwnData", g_publishOwnData);
+
         // MMSI list
         wxString mmsiString;
         for (const uint32_t mmsi : g_mmsiList)
@@ -249,6 +253,9 @@ void Plugin::LoadSettings()
         configSettings->Read("MyMMSI", &g_myMMSI, 0);
 
         configSettings->Read("AcceptSynthesizedReports", &g_acceptSynthesizedReports, 1);
+
+        configSettings->Read("PublishFirstWarning", &g_publishFirstWarning, 0);
+        configSettings->Read("PublishOwnData", &g_publishOwnData, 0);
 
         // MMSI list
         wxString mmsiString;
@@ -304,6 +311,15 @@ void Plugin::SetPositionFix(PlugIn_Position_Fix &pfix)
 
     if (myGUI != NULL)
         myGUI->updateBoatPosition(m_boat_lat, m_boat_lon);
+}
+
+
+
+void Plugin::SetAISSentence(wxString &sentence)
+{
+    // The dialog decides what to publish (checkbox ticked, !AIVDO only).
+    if (myGUI != NULL)
+        myGUI->publishOwnData(sentence);
 }
 
 

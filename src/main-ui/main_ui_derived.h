@@ -25,6 +25,9 @@ class DialogMainGui : public DialogMainGuiBase
         bool isStreamingData();
         void refreshTokenState();
 
+        // Publishes own-vessel (!AIVDO) sentences while the checkbox is ticked.
+        void publishOwnData(const wxString& sentence);
+
     protected:
         void OnClose(wxCloseEvent& event) override;
         void OnButtonClick_startStream(wxCommandEvent& event) override;
@@ -46,6 +49,9 @@ class DialogMainGui : public DialogMainGuiBase
         void OnAisStreamStateChanged(AisStreamClient::State state, const wxString& detail);
         void OnAisRoleReceived(AisStreamClient::Role role, const wxString& name);
         void updateSearchPosition(double lat, double lon);
+
+        // Publishing needs a token: without one, untick and gray out the box.
+        void updatePublishCheckbox();
 
         // Debug tab: hidden by default, toggled with Ctrl+Shift+D.
         void ShowDebugTab(bool show);

@@ -63,6 +63,7 @@ class Plugin : public opencpn_plugin_120, public wxEvtHandler
     //Plugin sets
     void SetCursorLatLon(double lat, double lon) override;
     void SetPositionFix(PlugIn_Position_Fix &pfix) override;
+    void SetAISSentence(wxString &sentence) override;
 
     //OCPN Interactions
     void ShowPreferencesDialog(wxWindow* parent) override;

@@ -306,6 +306,28 @@ bool AisStreamClient::IsStreaming() const
     return m_streaming.load();
 }
 
+bool AisStreamClient::Publish(const std::string& sentence)
+{
+    // The server only accepts publish frames from a token holder.
+    if (!m_streaming.load() || !m_useToken)
+        return false;
+
+    Json::Value nmea(Json::arrayValue);
+    nmea.append(sentence);
+
+    Json::Value msg;
+    msg["type"] = "publish";
+    msg["nmea"] = nmea;
+
+    Json::FastWriter writer;
+
+    std::lock_guard<std::mutex> lock(m_socketMutex);
+    if (!m_socket || m_socket->getReadyState() != ix::ReadyState::Open)
+        return false;
+
+    return m_socket->send(writer.write(msg)).success;
+}
+
 void AisStreamClient::Start(double latitude, double longitude, double boxSizeDegrees, bool activateVesselsFollowing, std::vector<uint32_t> mmsiList, bool snapshot, bool getOwnData, SentenceCallback onSentence)
 {
     if (m_streaming.load())

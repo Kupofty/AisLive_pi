@@ -97,6 +97,9 @@ DialogMainGuiBase::DialogMainGuiBase( wxWindow* parent, wxWindowID id, const wxS
 
 	bSizer61->Add( 0, 0, 1, wxEXPAND, 5 );
 
+	m_checkBox_publishOwnData = new wxCheckBox( m_panel_stream, wxID_ANY, _("Publish AIVDO"), wxDefaultPosition, wxDefaultSize, 0 );
+	bSizer61->Add( m_checkBox_publishOwnData, 0, wxALIGN_CENTER|wxALL, 5 );
+
 	m_checkBox_followBoatMode = new wxCheckBox( m_panel_stream, wxID_ANY, _("Follow boat"), wxDefaultPosition, wxDefaultSize, 0 );
 	m_checkBox_followBoatMode->SetValue(true);
 	bSizer61->Add( m_checkBox_followBoatMode, 0, wxALIGN_CENTER|wxALL, 5 );

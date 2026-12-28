@@ -37,4 +37,7 @@ extern int g_myMMSI;
 
 extern bool g_acceptSynthesizedReports;
 
+extern bool g_publishFirstWarning;
+extern bool g_publishOwnData;
+
 #endif //GLOBAL_SETTINGS_H
